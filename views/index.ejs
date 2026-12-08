@@ -1,0 +1,108 @@
+<%# EJS comments (the hash-style ones) are removed on the server and never reach the browser. %>
+<%# Declares this is an HTML5 document. %>
+<!DOCTYPE html>
+<%# Root element of the page; lang="en" says the content is English (helps screen readers/search engines). %>
+<html lang="en">
+<%# The head holds information ABOUT the page (not shown directly). %>
+<head>
+    <%# Use UTF-8 character encoding so special characters display correctly. %>
+    <meta charset="UTF-8">
+    <%# Make the page scale properly on phones: width follows the device, no initial zoom. %>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%# The text shown on the browser tab. %>
+    <title>Workshop Manager</title>
+    <%# Load Bootstrap's CSS from a CDN (an online file host) to style the page. %>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</style>
+<%# End of the head section. %>
+</head>
+<%# The body holds everything the visitor sees. %>
+<body>
+    <%# Set up the navbar %>
+    <nav class="navbar bg-body-tertiary">
+        <div class="container-fluid">
+            <%# Make the navbar title a button that redirects to homepage %>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/workshops">
+                <span>Workshop Manager</span>
+            </a>
+            <%# LoggedIn handling. If logged in, display logout button %>
+            <% if (loggedIn) { %>
+            <a class="btn btn-outline-secondary" href="/logout">Logout</a>
+            <%# LoggedIn handling. If logged out, display login form %>
+            <% } else { %>
+            <form class="d-flex align-items-center gap-2 ms-auto" action="/login" method="post">
+                <input class="form-control w-auto" type="text" id="username" name="username" placeholder="User name" required>
+                <input class="form-control w-auto" type="password" id="password" name="password" placeholder="Password" required>
+                <button class="btn btn-primary text-nowrap" type="submit">Log In</button>
+            </form>
+            <% } %>
+        </div>
+    </nav>
+
+    <%# <header> is the banner; "hero" is our CSS class; d-flex + align-items-center vertically centers content; text-white/text-center set text color and alignment. %>
+    <header class="hero d-flex align-items-center text-white text-center">
+        <%# Bootstrap container centers content with side margins; py-5 adds vertical padding. %>
+        <div class="container py-5">
+            <%# P tag heading requirement; display-4 makes it very large, fw-bold makes it bold. %>
+            <p style="color: black" class="display-4 fw-bold">Welcome to our Workshop</p>
+
+            <%# Scriptlet: only show this block when a user is logged in %>
+            <% if (loggedIn) { %>
+            <%# Centered container with space above. %>
+                <div class="container mt-4">
+                    <%# Page heading. %>
+                    <h1 style="color: black">Workshops</h1>
+                    <%# Bootstrap table with zebra striping and borders. %>
+                    <table class="table table-striped table-bordered">
+                        <%# Dark header section. %>
+                        <thead class="table-dark">
+                            <tr>
+                                <%# Column headings. %>
+                                <th>Title</th>
+                                <th>Facilitator</th>
+                                <th>Location</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <%# Body: one row per workshop. %>
+                        <tbody>
+                            <%# Scriptlet: loop over the "workshops" array passed from the route; "wrokshop" is one row each pass. %>
+                            <% workshops.forEach(workshop => { %>
+                            <tr>
+                                <%# Print each column's value, HTML-escaped. %>
+                                <td><%= workshop.title %></td>
+                                <td><%= workshop.facilitator %></td>
+                                <td><%= workshop.location %></td>
+                                <td><%= workshop.description %></td>
+                                <td>
+                                    <%# Edit link to GET /editWorkshop/<id>; encodeURIComponent makes the id URL-safe. %>
+                                    <a class="btn btn-sm btn-primary" href="/editWorkshop/<%= encodeURIComponent(workshop.workshop_id) %>">Edit</a>
+                                    <%# Delete form (POST) with a confirm popup; returning false from onsubmit cancels it. d-inline keeps it on the same line. %>
+                                    <form action="/deleteWorkshop/<%= encodeURIComponent(workshop.workshop_id) %>" method="POST" class="d-inline"
+                                        onsubmit="return confirm('Delete <%= workshop.title %>?');">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <%# End of the forEach loop. %>
+                            <% }) %>
+                        </tbody>
+                    </table>
+
+                    <%# Link to the add workshop form. %>
+                    <a class="btn btn-success" href="/addWorkshop">Add Workshop</a>
+                <%# End of the container. %>
+                </div>
+            <%# End of the logged-in if loop check. %>
+            <% } %>
+        <%# Close the container. %>
+        </div>
+    <%# Close the header. %>
+    </header>
+
+    <%# Load Bootstrap's JavaScript (needed for interactive components) from the CDN. %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<%# End of body and html. %>
+</body>
+</html>
