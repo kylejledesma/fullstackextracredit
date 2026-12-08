@@ -31,7 +31,12 @@ const knex = require("knex")({
     // Tell Knex we are talking to PostgreSQL by using the "pg" driver.
     client: "pg",
     // The connection settings; each one comes from an environment variable or falls back to a local default.
-    connection: {
+    connection: process.env.DATABASE_URL
+    ? {
+            connectionString: process.env.DATABASE_URL,
+            ssl: { rejectUnauthorized: false },
+    }
+    : {
         // The database server address (localhost = this same computer).
         host: process.env.DB_HOST || "localhost",
         // The database username.
