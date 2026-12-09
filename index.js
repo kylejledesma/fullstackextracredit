@@ -131,7 +131,8 @@ app.post("/signup", upload.single("user_image"), (req, res) => {
         req.session.loggedIn = true;
         req.session.user = {
             name: req.body.user_first,
-            picture: req.file? req.file.filename : null
+            picture: req.file? req.file.filename : null,
+            email: req.body.user_email
         };
         res.redirect("/");
     })
