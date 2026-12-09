@@ -10,69 +10,51 @@
     <%# Responsive scaling on mobile devices. %>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%# Browser tab title. %>
-    <title>Edit Workshop</title>
+    <title>Edit User</title>
     <%# Bootstrap CSS from a CDN. %>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <%# End of head. %>
 </head>
 <%# Visible content starts here. %>
 <body>
-    <%# Set up the navbar %>
-    <nav class="navbar bg-body-tertiary">
-        <div class="container-fluid">
-            <%# Make the navbar title a button that redirects to homepage %>
-            <a class="navbar-brand d-flex align-items-center gap-2" href="/workshops">
-                <span>Workshop Manager</span>
-            </a>
-            <%# LoggedIn handling. If logged in, display logout button %>
-            <% if (loggedIn) { %>
-            <a class="btn btn-outline-secondary" href="/logout">Logout</a>
-            <%# LoggedIn handling. If logged out, display login form %>
-            <% } else { %>
-            <form class="d-flex align-items-center gap-2 ms-auto" action="/login" method="post">
-                <input class="form-control w-auto" type="text" id="username" name="username" placeholder="User name" required>
-                <input class="form-control w-auto" type="password" id="password" name="password" placeholder="Password" required>
-                <button class="btn btn-primary text-nowrap" type="submit">Log In</button>
-            </form>
-            <% } %>
+    <%# Page heading. %>
+    <h1>Edit User</h1>
+    <%# Form that POSTs to /editUser/<email>. The email (from the "user" object the route passed in) is printed into the URL so the server knows which user to update. NOTE: there is no enctype="multipart/form-data", so the file input below is not actually uploaded. %>
+    <form action="/editUser/<%= user.user_email %>" method="post">
+        <div class="mb-3">
+            <%# Label for the email field. %>
+            <label for="email" class="form-label">Email</label>
+            <%# Pre-filled with the current email. "readonly" lets the user see it but not change it (it identifies the row). %>
+            <input type="text" class="form-control" id="user_email" name="user_email" value="<%= user.user_email %>" readonly>
         </div>
-    </nav>
-
-    <%# Centered container with space above. %>
-    <div class="container mt-4">
-        <%# Page heading. %>
-        <h1>Edit Workshop</h1>
-        <%# Form that POSTs to /addWorkshop; the route reads the fields from req.body by their name attributes. %>
-        <form action="/editWorkshop/<%= workshop.workshop_id %>" method="post">
-            <div class="mb-3">
-                <%# Label text. %>
-                <label>Title</label>
-                <%# Text box sent as req.body.title; required = cannot submit empty. %>
-                <input type="text" class="form-control" id="title" name="title" value="<%= workshop.title %>" required>
-            </div>
-            <div class="mb-3">
-                <label>Facilitator</label>
-                <%# Sent as req.body.facilitator. %>
-                <input type="text" class="form-control" id="facilitator" name="facilitator" value="<%= workshop.facilitator %>" required>
-            </div>
-            <div class="mb-3">
-                <label>Location</label>
-                <%# Sent as req.body.location. %>
-                <input type="text" class="form-control" id="location" name="location" value="<%= workshop.location %>" required>
-            </div>
-            <div class="mb-3">
-                <label>Description</label>
-                <%# Sent as req.body.description %>
-                <input type="text" class="form-control" id="description" name="description" value="<%= workshop.description %>" required>
-            </div>
-            <%# Submit button sends the form. %>
-            <button type="submit" class="btn btn-primary">Edit Workshop</button>
-            <%# Gray link back to the home page. %>
-            <a class="btn btn-secondary" href="/workshops">Cancel</a>
-        <%# End of the form. %>
-        </form>
-    <%# End of the container. %>
-    </div>
+        <div class="mb-3">
+            <%# Label for first name. %>
+            <label>First Name</label>
+            <%# value= pre-fills the box with the current first name; required blocks empty submits. %>
+            <input type="text" class="form-control" id="user_first" name="user_first" value="<%= user.user_first %>" required>
+        </div>
+        <div class="mb-3">
+            <%# Label for last name. %>
+            <label>Last Name</label>
+            <%# Pre-filled with the current last name. %>
+            <input type="text" class="form-control" id="user_last" name="user_last" value="<%= user.user_last %>" required>
+        </div>
+        <div class="mb-3">
+            <%# Label for the picture. %>
+            <label>Profile Picture</label>
+            <%# File chooser for a new picture (name matches upload.single("user_image") in index.js). %>
+            <input type="file" id="user_image" name="user_image">
+        </div>
+        <div class="mb-3">
+            <%# Label for the password. %>
+            <label for="password" class="form-label">Password</label>
+            <%# Password box (hidden characters). Not required and not pre-filled, so it starts empty. %>
+            <input type="password" class="form-control" id="user_password" name="user_password">
+        </div>
+        <%# Submit button sends the form to the server. %>
+        <button type="submit" class="btn btn-primary">Update User</button>
+    <%# End of the form. %>
+    </form>
 <%# End of body and html. %>
 </body>
 </html>

@@ -1,0 +1,36 @@
+<%# EJS comment (removed on the server, never sent to the browser). This partial is the navigation bar shared by several pages via include(). %>
+<%# <nav> is the Bootstrap navbar container; "bg-body-tertiary" gives it a light background color. %>
+<nav class="navbar bg-body-tertiary">
+    <%# container-fluid makes the navbar content stretch the full width of the page. %>
+    <div class="container-fluid">
+        <%# Brand link back to the home page "/". d-flex lays out its children in a row, align-items-center centers them vertically, gap-2 adds spacing. %>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <%# Small 30x30 logo image served from public/images; alt is the text shown if the image can't load. %>
+            <img src="/images/favicon.png" alt="icon" width="30" height="30">
+            <%# The site name next to the logo. %>
+            <span>Country Catalog</span>
+        </a>
+        <%# Scriptlet: "loggedIn" came from res.locals in index.js. If the user IS logged in, show the Logout button. %>
+        <% if (loggedIn) { %>
+        <%# Link to the /logout route; styled as a gray outlined Bootstrap button. %>
+        <a class="btn btn-outline-secondary" href="/logout">Logout</a>
+        <%# Otherwise, if not logged in AND this page didn't pass hideAuth (the signup page does), show the login form. "locals." is used so a missing variable gives undefined instead of an error. %>
+        <% } else if (!locals.hideAuth) { %>
+        <%# Login form: sends a POST to /login. d-flex + ms-auto pushes it to the right side of the navbar. %>
+        <form class="d-flex align-items-center gap-2 ms-auto" action="/login" method="post">
+            <%# Text box for the email; name="username" is the key the server reads as req.body.username. "required" blocks submitting while empty. %>
+            <input class="form-control w-auto" type="text" id="username" name="username" placeholder="User name" required>
+            <%# Password box (characters are hidden); the server reads it as req.body.password. %>
+            <input class="form-control w-auto" type="password" id="password" name="password" placeholder="Password" required>
+            <%# Submit button that sends the form; text-nowrap keeps the label on one line. %>
+            <button class="btn btn-primary text-nowrap" type="submit">Log In</button>
+            <%# Link to the /signup page to create an account. %>
+            <a class="btn btn-outline-secondary text-nowrap" href="/signup">Sign Up</a>
+        <%# Close the login form. %>
+        </form>
+        <%# End of the if / else-if block. %>
+        <% } %>
+    <%# Close the container-fluid div. %>
+    </div>
+<%# Close the navbar. %>
+</nav>
